@@ -11,6 +11,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
+import { Teaser } from "@/components/sections/Teaser";
 import { Work } from "@/components/sections/Work";
 import { site } from "@/lib/site";
 
@@ -40,6 +41,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Marquee />
+        <Teaser />
         <Services />
         <Work />
         <Feed />

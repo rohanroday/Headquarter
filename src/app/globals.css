@@ -170,3 +170,75 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .lightbox-photo { animation: none; }
 }
+
+/* ── Christmas teaser (src/components/sections/Teaser.tsx) ──────────────────
+   Always burgundy velvet with gold, in both themes. --rx is where the vertical
+   ribbon runs and the seal sits; text stays left of it. */
+.teaser {
+  --rx: calc(100% - 3rem);
+  --rib: 1.75rem;
+  --seal: 5.5rem;
+  background:
+    radial-gradient(70% 45% at 30% 22%, rgba(170, 50, 66, 0.55), transparent 70%),
+    radial-gradient(60% 50% at 82% 82%, rgba(120, 28, 44, 0.45), transparent 70%),
+    radial-gradient(120% 90% at 50% 45%, #5b1726 0%, #3d0e19 55%, #2c0910 100%);
+}
+@media (min-width: 768px) {
+  .teaser { --rx: 84%; --rib: 3rem; --seal: 9.5rem; }
+}
+@media (min-width: 1024px) {
+  .teaser { --rx: 80%; --rib: 3.75rem; --seal: 12rem; }
+}
+.teaser-text {
+  padding-right: calc(100% - var(--rx) + var(--rib));
+}
+@media (min-width: 1280px) {
+  /* on wide screens the container is narrower than the section, so stop text by width instead */
+  .teaser-text { padding-right: 0; max-width: 62%; }
+}
+.teaser-serif { font-family: var(--font-cormorant), Georgia, serif; letter-spacing: -0.01em; }
+.teaser-label {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #d4af6a;
+}
+/* gold foil lettering */
+.teaser-foil {
+  background: linear-gradient(100deg, #8c6a2e 0%, #f3e2b3 28%, #d4af6a 48%, #fff3d0 62%, #a9843e 84%, #d4af6a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+.teaser-ribbon {
+  background: linear-gradient(90deg, #6f5223 0%, #c9a159 14%, #f6e5b6 32%, #d4af6a 48%, #f0d898 63%, #a88039 84%, #5f451c 100%);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.45);
+}
+.teaser-ribbon-v {
+  left: calc(var(--rx) - var(--rib) / 2);
+  width: var(--rib);
+}
+.teaser-ribbon-h {
+  height: var(--rib);
+  background: linear-gradient(180deg, #6f5223 0%, #c9a159 14%, #f6e5b6 32%, #d4af6a 48%, #f0d898 63%, #a88039 84%, #5f451c 100%);
+  transform-origin: left center;
+}
+.teaser-seal {
+  left: calc(var(--rx) - var(--seal) / 2);
+  width: var(--seal);
+  height: var(--seal);
+  margin-top: calc(var(--seal) / -2);
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
+}
+/* the ribbon pulls across and the seal is pressed on when the section scrolls in */
+.js .teaser-cross[data-reveal] { opacity: 1; transform: none; }
+.js .teaser-cross .teaser-ribbon-h { transform: scaleX(0); transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1); }
+.js .teaser-cross .teaser-seal { opacity: 0; transform: scale(1.6) rotate(-14deg); transition: opacity 0.35s ease 0.95s, transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 0.95s; }
+.js .teaser-cross.is-visible .teaser-ribbon-h { transform: none; }
+.js .teaser-cross.is-visible .teaser-seal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .teaser-cross .teaser-ribbon-h,
+  .js .teaser-cross .teaser-seal { transform: none; opacity: 1; transition: none; }
+}
