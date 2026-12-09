@@ -307,8 +307,8 @@ export const budgets = ["Under ₹25k", "₹25k – ₹1L", "₹1L – ₹5L", "
 // Christmas teaser (invite-only evening). Hints only: never name the venue or say what the event is.
 // After `endsAt` the section hides itself, so it can stay in the code until it's removed.
 export const teaser = {
-  startsAt: "2026-12-14T15:00:00+05:30",
-  endsAt: "2026-12-14T20:00:00+05:30",
-  dateLabel: ["14", "12"] as const,
+  startsAt: "2026-12-19T15:00:00+05:30",
+  endsAt: "2026-12-19T20:00:00+05:30",
+  dateLabel: ["19", "12"] as const,
   seats: 30,
 };

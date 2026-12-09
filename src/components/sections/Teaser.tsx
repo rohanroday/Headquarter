@@ -60,7 +60,7 @@ export function Teaser() {
           <div className="teaser-text grid gap-10 md:grid-cols-2 md:items-end">
             <div>
               <p className="teaser-serif teaser-foil text-[clamp(4rem,9vw,7rem)] font-medium leading-none">
-                <span className="sr-only">14 December</span>
+                <span className="sr-only">19 December</span>
                 <span aria-hidden="true">
                   {teaser.dateLabel[0]}
                   <span className="mx-[0.2em] align-[0.3em] text-[0.55em] opacity-70">·</span>

@@ -39,14 +39,14 @@ export function Hero() {
         </div>
 
         <div className="flex flex-1 flex-col justify-center py-14 lg:py-20">
-          {/* Christmas teaser hint (see Teaser.tsx); swap back to the booking line after 14 Dec */}
+          {/* Christmas teaser hint (see Teaser.tsx); swap back to the booking line after 19 Dec */}
           <a
             href="#teaser"
             data-hero-in
             className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-[#d4af6a]/40 bg-[#5b1726]/70 px-4 py-1.5 text-xs text-[#f6efe4] backdrop-blur transition-colors hover:border-[#d4af6a]"
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#d4af6a]" />
-            Something is being wrapped · 14.12
+            Something is being wrapped · 19.12
           </a>
           <h1 data-hero-in data-hero-title className="font-display text-[clamp(3rem,10vw,9rem)] font-extrabold leading-[0.88] tracking-tight">
             The ultimate
