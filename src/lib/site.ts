@@ -40,6 +40,9 @@ export const site = {
 
 export const whatsappLink = (text: string) => `https://wa.me/${site.phoneRaw}?text=${encodeURIComponent(text)}`;
 
+// Snow falls on the site until this moment, then stops by itself
+export const snowUntil = "2027-01-07T00:00:00+05:30";
+
 export const eventPath = "/very-merry-very-demure";
 
 export const services: { name: string; text: string; photo: Photo }[] = [

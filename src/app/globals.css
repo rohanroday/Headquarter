@@ -303,16 +303,24 @@ fieldset{border:0;padding:0;min-width:0}
 @media(hover:hover){.partner .btn:hover{background:#000}}
 
 .links{align-items:center}
-.links .fest{display:inline-flex;align-items:center;gap:9px;padding:9px 18px 9px 14px;border:1.5px solid var(--orange);border-radius:99px;background:linear-gradient(180deg,rgba(255,109,41,.42),rgba(255,109,41,.14));color:#fff;font-weight:700;transition:background-color .2s ease}
+/* Christmas button: the only red on the site, so it can't be missed */
+.fest{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px 0 17px;border:1.5px solid #ff8f7a;border-radius:99px;background:linear-gradient(180deg,#d3202a,#94101a);color:#fff;font-weight:700;white-space:nowrap;transition:transform .14s var(--out),border-color .2s ease}
+.links .fest{padding:0 22px 0 17px}
 .links .fest::after{display:none}
-.links .fest[aria-current]{background:var(--orange);color:var(--ink)}
+.fest:active{transform:scale(.97)}
+.fest[aria-current]{border-color:#fff}
+@media(hover:hover){.fest:hover{border-color:#fff}}
+.fest .label,.fest .candle{position:relative}
+.night-sky{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.night-sky canvas{width:100%;height:100%}
+.fest .drifted{position:absolute;left:12px;right:12px;top:-7px;width:calc(100% - 24px);height:13px;fill:#fff}
+.in-bar{display:none}
+.snowfall{position:absolute;inset:0 0 auto;width:100%;height:100svh;z-index:1;pointer-events:none;-webkit-mask:linear-gradient(#000 45%,transparent 88%);mask:linear-gradient(#000 45%,transparent 88%)}
 .fest svg{flex:none;overflow:visible}
-.fest .flame{fill:#ffb27a;transform-origin:6px 12px;animation:flicker 1.9s ease-in-out infinite}
+.fest .flame{fill:#ffd08a;transform-origin:6px 12px;animation:flicker 1.9s ease-in-out infinite}
 .fest .wax{fill:#fff}
-.fest[aria-current] .flame,.fest[aria-current] .wax{fill:var(--ink)}
 .fest.live .flame{fill:#ffd9a8;animation-duration:1.1s}
 @keyframes flicker{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(.92,1.12) rotate(-3deg)}55%{transform:scale(1.05,.94) rotate(3deg)}78%{transform:scale(.96,1.07) rotate(-1deg)}}
-@media(hover:hover){.links .fest:hover{background-color:rgba(255,109,41,.45)}}
 html.lenis{height:auto}
 .lenis-stopped{overflow:clip}
 
@@ -344,8 +352,10 @@ html.lenis{height:auto}
 .top.open .links{display:flex;position:absolute;top:104px;left:var(--pad);right:var(--pad);flex-direction:column;gap:0;font-size:2.5rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
 .top.open .links{align-items:flex-start}
 .top.open .links a::after{display:none}
-.top.open .links .fest{margin-block:8px;padding:10px 26px 12px 20px;gap:14px}
-.top.open .fest svg{width:20px;height:30px}
+.top.open .links .fest{margin-block:14px 8px;min-height:60px;padding:0 26px 0 20px;gap:12px;font-size:1.6rem}
+.top.open .links .candle{width:16px;height:24px}
+.in-bar{display:inline-flex;margin-left:auto;margin-right:12px;font-size:.95rem;min-height:44px;padding:0 17px 0 13px;gap:8px;transition:opacity .2s ease,visibility .2s}
+.top.open .in-bar{opacity:0;visibility:hidden}
 .mb{display:block}
 .hero h1{font-size:min(16.4vw,19svh);white-space:normal}
 .hero h1 .ln+.ln{text-align:left}
@@ -395,6 +405,7 @@ html.lenis{height:auto}
 .env{margin-top:150px;width:min(92%,560px);perspective:3200px}
 .ehero{padding-top:110px}
 }
+@media(max-width:359px){.in-bar .more{display:none}}
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
 .js .rise,.js .cell.unf,.js .ln>span{transform:none}

@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { PeaksChart } from "@/components/PeaksChart";
 import { Services } from "@/components/Services";
 import { SiteMotion } from "@/components/SiteMotion";
+import { Snow } from "@/components/Snow";
 import { clients, evening, eventPath, events, niches, site, states, whyUs } from "@/lib/site";
 
 const jsonLd = {
@@ -36,6 +37,7 @@ export default function Home() {
               <canvas id="ember" />
             </div>
           </div>
+          <Snow className="snowfall" density={1.7} size={2.8} />
           <section className="hero wrap">
             <h1>
               <span className="sr">Built different. From here.</span>
