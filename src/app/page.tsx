@@ -119,15 +119,19 @@ export default function Home() {
               <div className="track">
                 {events.map((e, i) => (
                   <article className={`ev e${i}`} key={e.name}>
-                    <figure className="a">
-                      <Image src={e.lead.src} alt={e.lead.alt} sizes="(max-width: 900px) 100vw, 112vw" placeholder="blur" />
-                    </figure>
+                    <div className={e.lead.length > 1 ? "a three" : "a"}>
+                      {e.lead.map((p) => (
+                        <figure key={p.alt}>
+                          <Image src={p.src} alt={p.alt} quality={90} sizes={e.lead.length > 1 ? "(max-width: 900px) 100vw, 60vw" : "(max-width: 900px) 170vw, 106vw"} placeholder="blur" />
+                        </figure>
+                      ))}
+                    </div>
                     <h3>{e.name}</h3>
                     <div className="info">
                       <div className="side">
                         {e.side.map((p) => (
                           <figure key={p.alt}>
-                            <Image src={p.src} alt={p.alt} sizes="(max-width: 900px) 46vw, 172px" />
+                            <Image src={p.src} alt={p.alt} quality={90} sizes="(max-width: 900px) 46vw, 260px" />
                           </figure>
                         ))}
                       </div>
@@ -139,32 +143,19 @@ export default function Home() {
             </div>
           </div>
           <div className="wrap clients">
-            {clients.map((c) => (
-              <div key={c.name}>
-                {c.name}
-                <small>{c.sector}</small>
-              </div>
-            ))}
+            <h3 className="rise">Campaigns we’ve also delivered for</h3>
+            <ul>
+              {clients.map((c, i) => (
+                <li className="rise" style={delay(i)} key={c.name}>
+                  <span>{c.sector}</span>
+                  <b>{c.name}</b>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section className="sec creators" id="creators">
-          <div className="lanes">
-            {niches.map((lane, i) => (
-              <div className={i ? "drift r" : "drift"} key={lane[0]}>
-                {[false, true].map((copy) => (
-                  <span key={String(copy)} aria-hidden={copy || undefined}>
-                    {lane.map((n) => (
-                      <span className="niche" key={n}>
-                        {n}
-                        <em>.</em>{" "}
-                      </span>
-                    ))}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
+        <section className="creators" id="creators">
           <div className="wrap cgrid">
             <h2 className="rise">
               30+ creators, <span className="keep">in-house</span> and ready
@@ -175,6 +166,23 @@ export default function Home() {
                 We shortlist by engagement and audience fit, not just follower count, for anything from a quick story to a fully produced reel.
               </p>
             </div>
+          </div>
+          {/* Each lane holds two identical halves and slides by exactly one, so the loop has no seam */}
+          <div className="lanes">
+            {niches.map((lane, i) => (
+              <div className={i ? "drift r" : "drift"} key={lane[0].name}>
+                {[false, true].map((copy) => (
+                  <div className="half" key={String(copy)} aria-hidden={copy || undefined}>
+                    {lane.map((n) => (
+                      <span className="niche" key={n.name}>
+                        {n.name}
+                        <Image src={n.photo} alt="" style={{ objectPosition: n.focus }} quality={90} sizes="(max-width: 900px) 40vw, 26vw" />
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </section>
 

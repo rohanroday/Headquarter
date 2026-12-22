@@ -2,7 +2,7 @@
 
 The website of **Headquarter**, a media house in Gangtok, Sikkim. *Built different. From here.*
 
-Built with **Next.js 16** and **React 19**, plain CSS and hand-written canvas and WebGL scenes. There are no animation or styling libraries.
+Built with **Next.js 16** and **React 19**, plain CSS, hand-written canvas and WebGL scenes, and **Lenis** for smooth scrolling.
 
 ## Pages
 
@@ -44,7 +44,7 @@ src/
 ## Editing
 
 - **Text, contact details, services, events:** [`src/lib/site.ts`](src/lib/site.ts).
-- **Photos:** add a `.webp` to `src/assets/photos/` and import it in `site.ts`.
+- **Photos:** add the largest `.jpg` you have to `src/assets/photos/` and import it in `site.ts`. Next.js makes the smaller sizes.
 - **Colours:** at the top of [`src/app/globals.css`](src/app/globals.css).
 - **Domain:** set `site.url` in `site.ts`. The sitemap, canonical links and share images use it.
 

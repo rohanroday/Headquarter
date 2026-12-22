@@ -1,9 +1,12 @@
 :root{--ink:#161316;--raise:#1e1819;--esp:#453027;--orange:#FF6D29;--grey:#BABABA;--white:#fff;
 --out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--pad:clamp(20px,3.2vw,56px);--r:14px;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
+/* Nothing may widen the page: 3D tilts and glows are cut at the screen edge. `clip` keeps sticky sections working. */
+html,body,main,footer{overflow-x:clip}
 html{background:var(--ink);scrollbar-color:var(--esp) var(--ink);-webkit-text-size-adjust:100%}
-body{font-family:var(--font-hanken),system-ui,sans-serif;color:var(--white);font-size:clamp(1rem,.96rem + .2vw,1.125rem);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-hanken),system-ui,sans-serif;color:var(--white);font-size:clamp(1rem,.96rem + .2vw,1.125rem);line-height:1.55;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--orange);color:var(--ink)}
+[tabindex="-1"]:focus{outline:none}
 :focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:6px}
 img,canvas,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -109,32 +112,44 @@ background:radial-gradient(circle at var(--gx,88%) var(--gy,92%),transparent 40.
 .stick{position:sticky;top:0;height:100svh;overflow:hidden}
 .track{display:flex;height:100%;will-change:transform}
 .ev{position:relative;flex:none;height:100%;width:100vw;padding:104px var(--pad) clamp(28px,3.4vw,56px);display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr auto;gap:24px;overflow:hidden}
-.ev figure{overflow:hidden;background:var(--raise)}
+.ev figure{overflow:hidden;background:var(--raise);min-width:0;min-height:0}
 .ev figure img{width:100%;height:100%;object-fit:cover}
-.ev>.a{position:absolute;inset:0}
-.ev>.a img{width:112%;max-width:none;margin-left:-6%;will-change:transform}
-.ev>.a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,14,.5),rgba(15,12,14,0) 24%,rgba(15,12,14,.12) 46%,rgba(15,12,14,.9) 94%)}
-.ev.e0>.a img{object-position:50% 82%}.ev.e1>.a img{object-position:50% 34%}.ev.e2>.a img{object-position:50% 88%}
+.ev>.a{position:absolute;inset:0;display:grid;isolation:isolate}
+/* the sunset crew sits in the middle, zoomed towards the ground so the title stays clear of faces */
+.ev>.three{grid-template-columns:1fr 1.5fr 1fr;gap:6px}
+.ev>.three figure:nth-child(1){order:2}.ev>.three figure:nth-child(2){order:1}.ev>.three figure:nth-child(3){order:3}
+.ev>.a img{width:106%;max-width:none;margin-left:-3%;will-change:transform}
+.ev>.a::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,12,14,.5),rgba(15,12,14,0) 24%,rgba(15,12,14,.12) 46%,rgba(15,12,14,.9) 94%)}
+.ev.e0>.a img{object-position:50% 50%}.ev.e0 .three figure:nth-child(1) img{height:134%;margin-top:-34svh;object-position:50% 100%}.ev.e0 figure:nth-child(3) img{object-position:42% 50%}.ev.e1>.a img{object-position:50% 34%}.ev.e2>.a img{object-position:50% 88%}
 .ev .info{position:relative;grid-column:9/13;grid-row:2;align-self:end}
 .ev .side{display:flex;gap:12px;margin-bottom:18px}
-.ev .side figure{width:clamp(104px,9.6vw,172px);aspect-ratio:1;border-radius:var(--r)}
+.ev .side figure{flex:0 1 clamp(92px,8.9vw,160px);aspect-ratio:1;border-radius:var(--r)}
 .ev h3{position:relative;grid-column:1/9;grid-row:2;font-size:clamp(3rem,8.3vw,9.4rem);line-height:.86;letter-spacing:-.05em;text-transform:uppercase;align-self:end;text-wrap:balance}
 .ev .say{max-width:44ch}
 .ev.e2 h3{font-size:clamp(2.6rem,6.3vw,7.2rem)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.clients{display:flex;flex-wrap:wrap;gap:clamp(12px,1.6vw,28px) clamp(28px,4.4vw,80px);padding-top:clamp(56px,7vw,110px);align-items:baseline}
-.clients div{font-size:clamp(1.5rem,3.3vw,3.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
-.clients small{display:block;font-size:1rem;font-weight:500;letter-spacing:0;color:var(--grey);margin-top:8px}
+/* clients */
+.clients{padding-top:clamp(72px,9vw,150px)}
+.clients h3{font-size:clamp(1.5rem,2.5vw,2.5rem);margin-bottom:clamp(24px,2.6vw,44px)}
+.clients ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--esp);border-radius:var(--r);overflow:hidden}
+.clients li{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(170px,17vw,290px);padding:clamp(18px,1.7vw,30px);transition:background-color .3s ease,color .3s ease}
+.clients li+li{border-left:1px solid var(--esp)}
+.clients span{color:var(--grey);transition:color .3s ease}
+.clients b{font-size:clamp(1.5rem,2.75vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:.98}
+@media(hover:hover){.clients li:hover{background:var(--orange);color:var(--ink)}.clients li:hover span{color:var(--ink)}}
 
 /* creators */
-.creators{overflow:clip}
-.drift{display:flex;width:max-content;font-size:clamp(3.2rem,10.5vw,11rem);font-weight:800;letter-spacing:-.05em;line-height:1.02;text-transform:uppercase;will-change:transform}
-.drift.r{color:#a37561}
-.drift>span{padding-right:.42em}
-.drift em{font-style:normal;color:var(--orange)}
-.cgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(56px,7vw,112px)}
+.creators{overflow:clip;padding-block:clamp(96px,11vw,176px) clamp(80px,9vw,150px)}
+.cgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:clamp(48px,6vw,96px)}
 .cgrid h2{grid-column:1/8}
 .cgrid div{grid-column:8/13;display:grid;gap:1.1em;align-content:end}
+.lanes{display:grid;gap:clamp(8px,1.1vw,20px)}
+.drift{display:flex;width:max-content;font-size:clamp(3.6rem,10.8vw,11.5rem);font-weight:800;letter-spacing:-.05em;line-height:1;text-transform:uppercase;animation:drift 48s linear infinite;will-change:transform}
+.drift.r{color:var(--orange);animation-direction:reverse}
+.half{display:flex;flex:none}
+.niche{display:flex;align-items:center;gap:.2em;padding-right:.2em;white-space:nowrap}
+.niche img{width:1.5em;height:.76em;object-fit:cover;border-radius:99px}
+@keyframes drift{to{transform:translate3d(-50%,0,0)}}
 
 /* why the northeast */
 .why{background:linear-gradient(180deg,var(--ink),#241510 34%,#1d1313 70%,var(--ink))}
@@ -287,7 +302,19 @@ fieldset{border:0;padding:0;min-width:0}
 .partner .end-row p{max-width:44ch;font-weight:500}
 @media(hover:hover){.partner .btn:hover{background:#000}}
 
-.links a.live::before{content:"";position:absolute;left:-13px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--orange)}
+.links{align-items:center}
+.links .fest{display:inline-flex;align-items:center;gap:9px;padding:9px 18px 9px 14px;border:1.5px solid var(--orange);border-radius:99px;background:linear-gradient(180deg,rgba(255,109,41,.42),rgba(255,109,41,.14));color:#fff;font-weight:700;transition:background-color .2s ease}
+.links .fest::after{display:none}
+.links .fest[aria-current]{background:var(--orange);color:var(--ink)}
+.fest svg{flex:none;overflow:visible}
+.fest .flame{fill:#ffb27a;transform-origin:6px 12px;animation:flicker 1.9s ease-in-out infinite}
+.fest .wax{fill:#fff}
+.fest[aria-current] .flame,.fest[aria-current] .wax{fill:var(--ink)}
+.fest.live .flame{fill:#ffd9a8;animation-duration:1.1s}
+@keyframes flicker{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(.92,1.12) rotate(-3deg)}55%{transform:scale(1.05,.94) rotate(3deg)}78%{transform:scale(.96,1.07) rotate(-1deg)}}
+@media(hover:hover){.links .fest:hover{background-color:rgba(255,109,41,.45)}}
+html.lenis{height:auto}
+.lenis-stopped{overflow:clip}
 
 /* entrances, only once JS is running */
 .js .pk{transform:scaleY(.02);transform-origin:50% 560px;transition:transform 1.3s var(--out)}
@@ -315,12 +342,19 @@ fieldset{border:0;padding:0;min-width:0}
 .top.open{transform:none}
 .top.open::before{inset:0;height:100vh;background:rgba(15,12,14,.97)}
 .top.open .links{display:flex;position:absolute;top:104px;left:var(--pad);right:var(--pad);flex-direction:column;gap:0;font-size:2.5rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.top.open .links{align-items:flex-start}
 .top.open .links a::after{display:none}
+.top.open .links .fest{margin-block:8px;padding:10px 26px 12px 20px;gap:14px}
+.top.open .fest svg{width:20px;height:30px}
 .mb{display:block}
-.hero h1{font-size:16.4vw;white-space:normal}
+.hero h1{font-size:min(16.4vw,19svh);white-space:normal}
 .hero h1 .ln+.ln{text-align:left}
 .hero .foot{grid-template-columns:1fr;gap:24px}
 .numbers{padding-top:26svh}
+.clients ul{grid-template-columns:1fr 1fr}
+.clients li{min-height:150px}
+.clients li:nth-child(3){border-left:0}
+.clients li:nth-child(n+3){border-top:1px solid var(--esp)}
 .numbers .intro,.cgrid{display:block}
 .numbers .intro p,.cgrid div{margin-top:24px}
 .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(44vw,auto)}
@@ -334,7 +368,10 @@ fieldset{border:0;padding:0;min-width:0}
 .track{display:block;transform:none!important}
 .ev{width:auto;height:auto;padding:0 var(--pad) 76px;display:block}
 .ev>.a{position:relative;inset:auto;margin-inline:calc(var(--pad)*-1);height:118vw}
+.ev>.three{grid-template-columns:1fr}
+.ev>.three figure+figure{display:none}
 .ev>.a img{width:100%;margin:0}
+.ev.e0 .three figure:nth-child(1) img{height:100%;margin:0;object-position:50% 78%}
 .ev h3{margin-top:-.62em;font-size:clamp(2.6rem,13.4vw,5.6rem)}
 .ev .say{margin:18px 0 20px;padding:0;color:var(--grey)}
 .ev .info{display:flex;flex-direction:column-reverse}
@@ -347,7 +384,7 @@ fieldset{border:0;padding:0;min-width:0}
 .xmas .wrap{display:block}
 .xmas h2{font-size:13vw;margin-bottom:20px}
 .two{grid-template-columns:1fr}
-.ehero h1{font-size:17vw}
+.ehero h1{font-size:min(17vw,17svh)}
 .ehero h1 .ln+.ln{text-align:left}
 .clock b{top:88px;left:var(--pad);right:auto;font-size:27vw}
 .moment{min-height:84svh}
@@ -355,13 +392,15 @@ fieldset{border:0;padding:0;min-width:0}
 .punch{padding:32px 22px}
 .recipe{--h:380px}
 .games article{grid-template-columns:1fr;gap:8px}
-.env{margin-top:150px}
+.env{margin-top:150px;width:min(92%,560px);perspective:3200px}
+.ehero{padding-top:110px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
 .js .rise,.js .cell.unf,.js .ln>span{transform:none}
 .js .wipe,.js .hero .script,.js .ehero .script{clip-path:none}
-.drift{width:auto;flex-wrap:wrap;font-size:clamp(2rem,6vw,5rem)}
+.drift{width:auto;font-size:clamp(1.7rem,5vw,5rem)}
+.half{flex:1 1 100%;flex-wrap:wrap;padding-inline:var(--pad)}
 .drift [aria-hidden]{display:none}
 .stick{position:static;height:auto}
 .track{display:block;transform:none!important}

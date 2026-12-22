@@ -1,6 +1,8 @@
 "use client";
 
+import Lenis from "lenis";
 import { useEffect } from "react";
+import { setLenis } from "@/lib/lenis";
 import { evening, eventPath } from "@/lib/site";
 import { Ember } from "@/lib/scenes/ember";
 
@@ -10,7 +12,7 @@ const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 /**
  * All scroll-driven motion for a page: the ember and candle scenes, entrances, the sideways work
- * panels, the event clock and the closing wordmark. Every page still reads as finished without it.
+ * panels, the creator lanes, the event clock and the closing wordmark, on top of Lenis smooth scrolling. Every page still reads as finished without it.
  */
 export function SiteMotion() {
   useEffect(() => {
@@ -151,8 +153,7 @@ export function SiteMotion() {
     const top = $(".top");
     const work = $(".work");
     const track = $(".track");
-    const leads = $$(".ev>.a img");
-    const lanes = $(".lanes");
+    const panels = $$(".ev").map((p) => $$(".a img", p));
     const kindle = $(".kindle");
     const words = kindle ? $$("span", kindle) : [];
     const hours = $(".hours");
@@ -191,20 +192,14 @@ export function SiteMotion() {
       if (work && track) {
         if (wide.matches) {
           const r = work.getBoundingClientRect();
-          const p = clamp(-r.top / (r.height - vh)) * (leads.length - 1);
+          const p = clamp(-r.top / (r.height - vh)) * (panels.length - 1);
           track.style.transform = `translate3d(${-p * innerWidth}px,0,0)`;
           // each photo drifts a little slower than its panel
-          leads.forEach((im, i) => (im.style.transform = `translate3d(${Math.max(-1, Math.min(1, p - i)) * 5}%,0,0)`));
+          panels.forEach((ims, i) => ims.forEach((im) => (im.style.transform = `translate3d(${Math.max(-1, Math.min(1, p - i)) * 2.6}%,0,0)`)));
         } else {
           track.style.transform = "";
-          leads.forEach((im) => (im.style.transform = ""));
+          panels.flat().forEach((im) => (im.style.transform = ""));
         }
-      }
-      if (lanes) {
-        const r = lanes.getBoundingClientRect();
-        const p = clamp((vh - r.top) / (vh + r.height));
-        (lanes.children[0] as HTMLElement).style.transform = `translate3d(${-4 - p * 26}%,0,0)`;
-        (lanes.children[1] as HTMLElement).style.transform = `translate3d(${-30 + p * 26}%,0,0)`;
       }
       if (kindle) {
         const r = kindle.getBoundingClientRect();
@@ -251,8 +246,37 @@ export function SiteMotion() {
         if (!signal.aborted) frame();
       });
     };
-    addEventListener("scroll", ask, { passive: true, signal });
     addEventListener("resize", ask, { signal });
+
+    let lenis: Lenis | null = null;
+    if (still) addEventListener("scroll", ask, { passive: true, signal });
+    else {
+      lenis = new Lenis({ autoRaf: true, lerp: 0.09 });
+      setLenis(lenis);
+      // The lanes always move; scrolling pushes them along faster for a moment
+      const lanes = $$(".drift").flatMap((l) => l.getAnimations());
+      let rate = 1;
+      lenis.on("scroll", ({ velocity }: Lenis) => {
+        rate += (1 + Math.min(Math.abs(velocity) * 0.09, 3.5) - rate) * 0.2;
+        lanes.forEach((a) => a.updatePlaybackRate(rate));
+        frame();
+      });
+      document.addEventListener(
+        "click",
+        (e) => {
+          const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href^="#"]');
+          const target = a && document.getElementById(a.hash.slice(1));
+          if (!a || !target || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+          e.preventDefault();
+          history.pushState(history.state, "", a.hash);
+          // next frame, so the phone menu has closed and released the page
+          requestAnimationFrame(() => lenis?.scrollTo(target.id === "main" ? 0 : target, { duration: 1.4, force: true }));
+          target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+        },
+        { signal },
+      );
+    }
     frame();
 
     return () => {
@@ -260,6 +284,8 @@ export function SiteMotion() {
       observers.forEach((o) => o.disconnect());
       timers.forEach(clearTimeout);
       scenes.forEach((s) => s.stop());
+      lenis?.destroy();
+      setLenis(null);
     };
   }, []);
 

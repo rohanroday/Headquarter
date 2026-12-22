@@ -1,19 +1,25 @@
 // All editable site content lives here.
 import type { StaticImageData } from "next/image";
-import kalakarCrew from "@/assets/photos/kalakar-crew.webp";
-import kalakarHall from "@/assets/photos/kalakar-hall.webp";
-import kalakarLounge from "@/assets/photos/kalakar-lounge.webp";
-import kalakarWomen from "@/assets/photos/kalakar-women.webp";
-import riverCafe from "@/assets/photos/river-cafe.webp";
-import riverGuides from "@/assets/photos/river-guides.webp";
-import riverSelfie from "@/assets/photos/river-selfie.webp";
-import riverStalls from "@/assets/photos/river-stalls.webp";
-import riverSunset from "@/assets/photos/river-sunset.webp";
-import utsavCrowd from "@/assets/photos/utsav-crowd.webp";
-import utsavDance from "@/assets/photos/utsav-dance.webp";
-import utsavLoom from "@/assets/photos/utsav-loom.webp";
-import utsavMarket from "@/assets/photos/utsav-market.webp";
-import utsavStreet from "@/assets/photos/utsav-street.webp";
+import kalakarCrew from "@/assets/photos/kalakar-crew.jpg";
+import kalakarDuo from "@/assets/photos/kalakar-duo.jpg";
+import kalakarHall from "@/assets/photos/kalakar-hall.jpg";
+import kalakarLounge from "@/assets/photos/kalakar-lounge.jpg";
+import kalakarWomen from "@/assets/photos/kalakar-women.jpg";
+import riverCafe from "@/assets/photos/river-cafe.jpg";
+import riverCrew from "@/assets/photos/river-crew.jpg";
+import riverGroup from "@/assets/photos/river-group.jpg";
+import riverGuides from "@/assets/photos/river-guides.jpg";
+import riverSelfie from "@/assets/photos/river-selfie.jpg";
+import riverStalls from "@/assets/photos/river-stalls.jpg";
+import riverSunset from "@/assets/photos/river-sunset.jpg";
+import riverTents from "@/assets/photos/river-tents.jpg";
+import utsavCooks from "@/assets/photos/utsav-cooks.jpg";
+import utsavCrowd from "@/assets/photos/utsav-crowd.jpg";
+import utsavDance from "@/assets/photos/utsav-dance.jpg";
+import utsavLoom from "@/assets/photos/utsav-loom.jpg";
+import utsavMarket from "@/assets/photos/utsav-market.jpg";
+import utsavStage from "@/assets/photos/utsav-stage.jpg";
+import utsavStreet from "@/assets/photos/utsav-street.jpg";
 
 export type Photo = { src: StaticImageData; alt: string };
 
@@ -22,7 +28,7 @@ export const site = {
   tagline: "Built different. From here.",
   description:
     "Headquarter is a full-service media house from Gangtok, Sikkim: PR, social media, brand campaigns, creators and events for Sikkim and the Northeast.",
-  url: "https://headquarter-mu.vercel.app", // change this when a custom domain is connected
+  url: "https://headquarter-core.vercel.app", // change this when a custom domain is connected
   email: "headquarterwork@gmail.com",
   phone: "+91 78649 52058",
   phoneRaw: "917864952058",
@@ -69,32 +75,40 @@ export const services: { name: string; text: string; photo: Photo }[] = [
   },
 ];
 
-export const events: { name: string; text: string; lead: Photo; side: Photo[] }[] = [
+// `lead` fills the screen. Tall phone photos go in threes so none is stretched; a wide photo can stand alone.
+export const events: { name: string; text: string; lead: Photo[]; side: Photo[] }[] = [
   {
     name: "Chirbirey River Fest",
     text: "The full marketing for the river festival, from concept and promotion to on-ground production, plus its social media before and during the event.",
-    lead: { src: riverSunset, alt: "The festival crew celebrating at sunset on the riverbank" },
-    side: [
+    lead: [
+      { src: riverSunset, alt: "The festival crew celebrating at sunset on the riverbank" },
       { src: riverStalls, alt: "Stalls and visitors under the trees" },
       { src: riverGuides, alt: "River guides at the festival" },
+    ],
+    side: [
+      { src: riverCrew, alt: "The Headquarter crew at their festival booth" },
+      { src: riverTents, alt: "Tents pitched in the forest for the festival" },
+      { src: riverGroup, alt: "The organising team under the Chirbirey sign" },
     ],
   },
   {
     name: "Sikkim Utsav",
     text: "Campaign, production and coverage for one of Sikkim’s major cultural celebrations, documented in photo and video for digital and media audiences.",
-    lead: { src: utsavDance, alt: "Folk dancers in traditional dress on stage" },
+    lead: [{ src: utsavDance, alt: "Folk dancers in traditional dress on stage" }],
     side: [
       { src: utsavLoom, alt: "A weaver and a painter at work" },
       { src: utsavCrowd, alt: "Guests dancing on stage" },
+      { src: utsavCooks, alt: "Cooks preparing food at a stall" },
     ],
   },
   {
     name: "Sikkim Kalakar Bharosa Sammelan",
     text: "PR and social media for a gathering of Sikkim’s artists: content planning, creator coordination and storytelling that put the artists’ voices first.",
-    lead: { src: kalakarCrew, alt: "Artists and crew posing in the exhibition gallery" },
+    lead: [{ src: kalakarCrew, alt: "Artists and crew posing in the exhibition gallery" }],
     side: [
       { src: kalakarLounge, alt: "The team with organisers" },
       { src: kalakarHall, alt: "The team in the venue hall" },
+      { src: kalakarDuo, alt: "Two members of the team at the venue" },
     ],
   },
 ];
@@ -106,9 +120,20 @@ export const clients = [
   { name: "Medhavi Skills University", sector: "Education" },
 ];
 
-export const niches = [
-  ["Comedy", "Lifestyle", "Fashion", "Food"],
-  ["Travel", "Culture", "Fitness", "Music"],
+// Two lanes that never stop moving, each word followed by a photo from the field
+export const niches: { name: string; photo: StaticImageData; focus: string }[][] = [
+  [
+    { name: "Comedy", photo: riverSelfie, focus: "50% 43%" },
+    { name: "Lifestyle", photo: riverCafe, focus: "50% 70%" },
+    { name: "Fashion", photo: kalakarWomen, focus: "50% 50%" },
+    { name: "Food", photo: utsavCooks, focus: "50% 45%" },
+  ],
+  [
+    { name: "Travel", photo: riverTents, focus: "50% 72%" },
+    { name: "Culture", photo: utsavStage, focus: "50% 52%" },
+    { name: "Fitness", photo: riverGuides, focus: "50% 47%" },
+    { name: "Music", photo: utsavCrowd, focus: "50% 45%" },
+  ],
 ];
 
 export const states = ["Arunachal Pradesh", "Assam", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Sikkim", "Tripura"];

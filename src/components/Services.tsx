@@ -37,7 +37,8 @@ export function Services() {
               key={s.name}
               src={s.photo.src}
               alt={i === now ? s.photo.alt : ""}
-              sizes="(max-width: 900px) 100vw, 42vw"
+              quality={90}
+              sizes="(max-width: 900px) 130vw, 60vw"
               className={i === now ? "on" : i === before ? "was" : undefined}
             />
           ))}
