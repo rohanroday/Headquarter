@@ -1,314 +1,159 @@
 // All editable site content lives here.
-// PHOTOS: event photos are HQ's own (public/work). The remaining Unsplash images
-// (hero, creators backdrop, some feed cards) are placeholders until real ones arrive.
+import type { StaticImageData } from "next/image";
+import kalakarCrew from "@/assets/photos/kalakar-crew.webp";
+import kalakarHall from "@/assets/photos/kalakar-hall.webp";
+import kalakarLounge from "@/assets/photos/kalakar-lounge.webp";
+import kalakarWomen from "@/assets/photos/kalakar-women.webp";
+import riverCafe from "@/assets/photos/river-cafe.webp";
+import riverGuides from "@/assets/photos/river-guides.webp";
+import riverSelfie from "@/assets/photos/river-selfie.webp";
+import riverStalls from "@/assets/photos/river-stalls.webp";
+import riverSunset from "@/assets/photos/river-sunset.webp";
+import utsavCrowd from "@/assets/photos/utsav-crowd.webp";
+import utsavDance from "@/assets/photos/utsav-dance.webp";
+import utsavLoom from "@/assets/photos/utsav-loom.webp";
+import utsavMarket from "@/assets/photos/utsav-market.webp";
+import utsavStreet from "@/assets/photos/utsav-street.webp";
 
-const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=75`;
-
-export const photos = {
-  hero: u("photo-1600402808924-9c591a6dace8"), // prayer flags + snow peaks
-  heroAlt: "Prayer flags in front of snow-covered Himalayan peaks in Sikkim",
-  creators: u("photo-1769246752403-df4ff7fce8be"), // prayer flags, hazy hills
-  about: "/work/chirbirey/img_3038.jpg", // booth group at Chirbirey River Fest
-  contact: u("photo-1635346537940-9d51faeb6e32"), // hill town at sunset
-};
+export type Photo = { src: StaticImageData; alt: string };
 
 export const site = {
   name: "Headquarter",
-  shortName: "HQ",
-  tagline: "The ultimate marketing base camp.",
+  tagline: "Built different. From here.",
   description:
-    "Headquarter is a media house and creative agency from Gangtok, Sikkim — content, marketing, events and creator campaigns built for Northeast India.",
+    "Headquarter is a full-service media house from Gangtok, Sikkim: PR, social media, brand campaigns, creators and events for Sikkim and the Northeast.",
   url: "https://headquarter.in", // TODO: replace with the real domain once bought
   email: "headquarterwork@gmail.com",
   phone: "+91 78649 52058",
   phoneRaw: "917864952058",
-  location: "Gangtok, East Sikkim — Northeast India",
+  contact: "Aava Rai, Creative Head",
+  location: "Gangtok, Sikkim",
   instagram: "https://www.instagram.com/headquarters_core/",
   instagramHandle: "@headquarters_core",
 };
 
-export const whatsappLink = (text?: string) =>
-  `https://wa.me/${site.phoneRaw}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+export const whatsappLink = (text: string) => `https://wa.me/${site.phoneRaw}?text=${encodeURIComponent(text)}`;
 
-export const nav = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "On the ground", href: "#feed" },
-  { label: "Creators", href: "#creators" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+export const eventPath = "/very-merry-very-demure";
 
-export const stats = [
-  { value: "27+", label: "Creators on the roster" },
-  { value: "8", label: "Northeast states reached" },
-  { value: "6+", label: "Brands & departments served" },
-  { value: "1", label: "Team, end-to-end" },
-];
-
-export const services = [
+export const services: { name: string; text: string; photo: Photo }[] = [
   {
-    title: "Content Production",
-    line: "Concept → crew → shoot → edit → final cut.",
-    body: "Reels, campaign films and social-first content made by an in-house team that knows the hills and the people in them.",
-    tags: ["Reels", "Films", "Edits"],
+    name: "PR & Media Relations",
+    text: "Press mandates, media outreach and public-facing narrative management.",
+    photo: { src: kalakarLounge, alt: "The Headquarter team at the Sikkim Kalakar Bharosa Sammelan" },
   },
   {
-    title: "Social Media Management",
-    line: "Run like a season, not random posting.",
-    body: "Content calendars, captions, community management and platform strategy — with a monthly report you can actually read.",
-    tags: ["Calendars", "Community", "Growth"],
+    name: "Social Media Management",
+    text: "Full-funnel content calendars, community management and reporting.",
+    photo: { src: riverSelfie, alt: "The crew taking a group selfie at night" },
   },
   {
-    title: "Event Coverage",
-    line: "Don't just document it. Tell its story.",
-    body: "On-ground photo and video, real-time stories and post-event recap reels for festivals, launches and conferences.",
-    tags: ["Live content", "Recaps", "Photo"],
+    name: "Brand Campaigns",
+    text: "End-to-end campaign strategy, creative and execution.",
+    photo: { src: riverCafe, alt: "Visitors sitting at stalls during Chirbirey River Fest" },
   },
   {
-    title: "Brand Campaigns",
-    line: "Ideas built around real local insight.",
-    body: "Campaign strategy, creative concepts, launches and activations shaped for Northeast audiences — not a repurposed national cut.",
-    tags: ["Strategy", "Launches", "Activations"],
+    name: "Influencer & Creator Partnerships",
+    text: "Access to a curated in-house roster of 30+ regional creators.",
+    photo: { src: kalakarWomen, alt: "Creators wearing event passes in a hallway" },
   },
   {
-    title: "Creator & Influencer Marketing",
-    line: "The right creator for the right brief.",
-    body: "27+ creators across Northeast India, matched on audience, geography, language, content style and brand fit.",
-    tags: ["Matching", "Briefing", "Reporting"],
+    name: "Event Production & Coverage",
+    text: "Planning, on-ground crew and full content coverage for events.",
+    photo: { src: utsavStreet, alt: "Sikkim Utsav stalls under string lights at night" },
   },
   {
-    title: "PR & Communications",
-    line: "From press release to public conversation.",
-    body: "PR mandates, media outreach and communication for brands, festivals and government departments.",
-    tags: ["Press", "Govt comms", "Media"],
-  },
-  {
-    title: "Workshops & Training",
-    line: "We teach what we practise.",
-    body: "Hands-on social media and digital skilling workshops for entrepreneurs, MSMEs, students and teams.",
-    tags: ["MSMEs", "Women entrepreneurs", "Teams"],
+    name: "Analytics & Reporting",
+    text: "Clear, regular reporting tied to the goals that matter to you.",
+    photo: { src: utsavMarket, alt: "Visitors walking between stalls at Sikkim Utsav" },
   },
 ];
 
-// Featured events: real HQ projects with their own photos (see src/lib/gallery.ts,
-// generated by scripts/build-gallery.mjs from the event folders).
-export type EventStory = {
-  slug: string;
-  name: string;
-  kind: string;
-  summary: string;
-  body: string;
-  roles: string[];
-  coverAlt: string;
-};
-
-export const events: EventStory[] = [
+export const events: { name: string; text: string; lead: Photo; side: Photo[] }[] = [
   {
-    slug: "chirbirey",
-    coverAlt: "The festival crew celebrating at sunset on the riverbank at Chirbirey River Fest",
     name: "Chirbirey River Fest",
-    kind: "Festival · End-to-end campaign",
-    summary: "End-to-end campaign for the river festival.",
-    body: "We handled the full marketing, from concept and promotion to on-ground production. We also ran the festival's social media, building anticipation before the event and keeping audiences engaged during it.",
-    roles: ["Concept", "Promotion", "On-ground production", "Social media"],
+    text: "The full marketing for the river festival, from concept and promotion to on-ground production, plus its social media before and during the event.",
+    lead: { src: riverSunset, alt: "The festival crew celebrating at sunset on the riverbank" },
+    side: [
+      { src: riverStalls, alt: "Stalls and visitors under the trees" },
+      { src: riverGuides, alt: "River guides at the festival" },
+    ],
   },
   {
-    slug: "sikkim-utsav",
-    coverAlt: "Folk dancers in traditional dress performing on stage at Sikkim Utsav",
     name: "Sikkim Utsav",
-    kind: "Culture · Campaign & coverage",
-    summary: "Campaign, production and event coverage for one of Sikkim's major cultural celebrations.",
-    body: "Our team documented the event through photo and video, and turned the coverage into content for digital and media audiences.",
-    roles: ["Campaign", "Production", "Photo & video", "Digital content"],
+    text: "Campaign, production and coverage for one of Sikkim’s major cultural celebrations, documented in photo and video for digital and media audiences.",
+    lead: { src: utsavDance, alt: "Folk dancers in traditional dress on stage" },
+    side: [
+      { src: utsavLoom, alt: "A weaver and a painter at work" },
+      { src: utsavCrowd, alt: "Guests dancing on stage" },
+    ],
   },
   {
-    slug: "kalakar-bharosa",
-    coverAlt: "Artists posing together in the exhibition gallery at the Sikkim Kalakar Bharosa Sammelan",
     name: "Sikkim Kalakar Bharosa Sammelan",
-    kind: "Arts · PR & social media",
-    summary: "A platform that brings Sikkim's artists together.",
-    body: "We led the PR for the Sammelan and managed its social media, including content planning, creator coordination and storytelling that put the artists' voices front and centre.",
-    roles: ["PR", "Social media", "Content planning", "Creator coordination"],
+    text: "PR and social media for a gathering of Sikkim’s artists: content planning, creator coordination and storytelling that put the artists’ voices first.",
+    lead: { src: kalakarCrew, alt: "Artists and crew posing in the exhibition gallery" },
+    side: [
+      { src: kalakarLounge, alt: "The team with organisers" },
+      { src: kalakarHall, alt: "The team in the venue hall" },
+    ],
   },
-];
-
-// Other clients and mandates, shown as a compact list (no photos yet).
-export type CaseStudy = {
-  client: string;
-  sector: string;
-  tags: string[];
-  brief: string;
-  execution: string;
-};
-
-export const work: CaseStudy[] = [
-  {
-    client: "Decathlon",
-    sector: "Sports retail",
-    tags: ["Influencer marketing", "Creator campaigns"],
-    brief: "Build regional relevance for a national sports brand in the Northeast.",
-    execution:
-      "Multiple creator campaigns from our roster: sport-led content built around how the region actually trains, hikes and plays.",
-  },
-  {
-    client: "KFC",
-    sector: "Food & beverage",
-    tags: ["Brand campaign", "Content"],
-    brief: "Land a brand campaign with a Northeast audience.",
-    execution: "Creative and content made for local feeds, local voices and local context.",
-  },
-  {
-    client: "MSME Digital Skilling Workshop",
-    sector: "Government",
-    tags: ["Workshop", "Commerce & Industries Dept."],
-    brief: "Deliver a government-commissioned digital skilling workshop in Gangtok.",
-    execution:
-      "Two days teaching social media to women entrepreneurs, with training, documentation and communication under one roof.",
-  },
-  {
-    client: "Medhavi Skills University",
-    sector: "Education",
-    tags: ["Event coverage", "Content production"],
-    brief: "Capture and amplify a flagship university event.",
-    execution: "Photography, film and social-first content built around the story of the day.",
-  },
-];
-
-type Tone = "orange" | "pine" | "sand" | "night";
-
-// Recent stories from the Instagram feed. Link each one to its post.
-export type FeedPost = {
-  title: string;
-  kind: string;
-  href: string;
-  tone: Tone;
-  image?: string;
-};
-
-export const feed: FeedPost[] = [
-  {
-    title: "We actually made it to Chirbirey River Fest",
-    image: "/work/chirbirey/img_3079.jpg",
-    kind: "Festival coverage",
-    href: "https://www.instagram.com/headquarters_core/",
-    tone: "pine",
-  },
-  {
-    title: "Two days teaching social media to women entrepreneurs",
-    image: u("photo-1680759291020-79a92d38cdfd"),
-    kind: "Workshop",
-    href: "https://www.instagram.com/headquarters_core/",
-    tone: "orange",
-  },
-  {
-    title: "Deo Ashish Mothey, founder of Warnamala Pariwar",
-    image: u("photo-1611784728558-6c7d9b409cdf"),
-    kind: "Interview series",
-    href: "https://www.instagram.com/headquarters_core/",
-    tone: "night",
-  },
-  {
-    title: "Tell us a little bit about the poetry room",
-    image: u("photo-1560785219-cc81ab373cd3"),
-    kind: "Voices of Sikkim",
-    href: "https://www.instagram.com/headquarters_core/",
-    tone: "sand",
-  },
-  {
-    title: "Pottery, tradition and the history of Sikkim",
-    image: u("photo-1589051088132-06f36a22012a"),
-    kind: "Culture story",
-    href: "https://www.instagram.com/headquarters_core/",
-    tone: "orange",
-  },
-  {
-    title: "POV: the only dance steps the whole crew can do",
-    image: u("photo-1506157786151-b8491531f063"),
-    kind: "Behind the scenes",
-    href: "https://www.instagram.com/headquarters_core/",
-    tone: "pine",
-  },
-];
-
-export const creatorNiches = [
-  "Comedy",
-  "Lifestyle",
-  "Fashion",
-  "Food",
-  "Travel",
-  "Culture",
-  "Fitness",
-  "Music",
-];
-
-export const matchedOn = [
-  "Audience",
-  "Geography",
-  "Language",
-  "Content style",
-  "Personality",
-  "Brand fit",
-  "Community relevance",
-];
-
-export const process = [
-  { step: "Brief", text: "Understand the objective and the audience." },
-  { step: "Insight", text: "Find the real human or cultural truth." },
-  { step: "Strategy", text: "Plan the route to the summit." },
-  { step: "Create", text: "Turn the insight into an idea worth sharing." },
-  { step: "Produce", text: "Shoot, edit and finish in-house." },
-  { step: "Distribute", text: "Put it in the right feeds and communities." },
-  { step: "Measure", text: "Report, learn and plan the next climb." },
 ];
 
 export const clients = [
-  "Decathlon",
-  "KFC",
-  "Sikkim Utsav",
-  "Chirbirey River Fest",
-  "Medhavi Skills University",
-  "Sikkim Kalakar Bharosa Sammelan",
-  "Commerce & Industries Dept., Sikkim",
+  { name: "Decathlon", sector: "Retail" },
+  { name: "KFC", sector: "Food and beverage" },
+  { name: "Agapi Sikkim", sector: "Hospitality" },
+  { name: "Medhavi Skills University", sector: "Education" },
 ];
 
-export const reasons = [
-  {
-    title: "Built in the Northeast",
-    text: "We understand the region because we're from it — the languages, the festivals, the people your audience trusts.",
-  },
-  {
-    title: "End-to-end",
-    text: "Idea, crew, creators, PR, social and final cut — one team, one point of contact.",
-  },
-  {
-    title: "Creator-first",
-    text: "A regional roster chosen for relevance, not just follower count.",
-  },
-  {
-    title: "Brands + government",
-    text: "Experience across commercial campaigns, festivals and government communication.",
-  },
+export const niches = [
+  ["Comedy", "Lifestyle", "Fashion", "Food"],
+  ["Travel", "Culture", "Fitness", "Music"],
 ];
 
-export const projectTypes = [
-  "Social media management",
-  "Content / reels",
-  "Event coverage",
-  "Brand campaign",
-  "Creator collaboration",
-  "PR",
-  "Workshop",
-  "Other",
-];
+export const states = ["Arunachal Pradesh", "Assam", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Sikkim", "Tripura"];
 
-export const budgets = ["Under ₹25k", "₹25k – ₹1L", "₹1L – ₹5L", "₹5L+", "Not sure yet"];
+export const whyUs =
+  "Why us? We know the audiences, platforms and culture of Sikkim and the Northeast first-hand. Our creators are in-house, so we can move quickly at any scale. PR, social, campaigns and event coverage sit with one accountable team. We have done it for retail, food, hospitality, education, government and cultural institutions. And you get regular reporting from a partner, not just a vendor.";
 
-// Christmas teaser (invite-only evening). Hints only: never name the venue or say what the event is.
-// After `endsAt` the section hides itself, so it can stay in the code until it's removed.
-export const teaser = {
-  startsAt: "2026-12-19T15:00:00+05:30",
-  endsAt: "2026-12-19T20:00:00+05:30",
-  dateLabel: ["19", "12"] as const,
-  seats: 30,
+export const needs = ["PR", "Social media", "Brand campaign", "Creators", "Event", "Something else"];
+
+// The Christmas evening. `minutes` is the start time counted from noon; it drives the clock and the candles.
+export const evening = {
+  day: "2026-12-22T00:00:00+05:30",
+  startsAt: "2026-12-22T15:00:00+05:30",
+  endsAt: "2026-12-22T20:00:00+05:30",
+  dateLabel: "22 December 2026",
+  moments: [
+    { minutes: 180, time: "3:00 to 4:00", name: "Guests arrive", text: "Cranberry Soda Punch at the door, Santa handing out candies, name cards at the table and the first photos at the backdrops." },
+    { minutes: 240, time: "4:00 to 4:10", name: "Welcome", text: "The hosts open the evening." },
+    { minutes: 255, time: "4:15 to 4:45", name: "Live music", text: "A live Christmas set: carols and favourites everyone can sing along to." },
+    { minutes: 300, time: "5:00 to 6:00", name: "Games and cake", text: "Christmas Fan-atic, the gift-stealing game, then everyone gathers to cut the Christmas tree cake." },
+    { minutes: 360, time: "6:00 to 7:00", name: "Dinner", text: "One long table, lit entirely by candles, with a strawberry tree shared for dessert." },
+    { minutes: 420, time: "7:00 to 8:00", name: "Closing and celebration", text: "A closing toast, photos, music, and hampers for the special guests and performing artists." },
+  ],
+  table: [
+    { name: "Hand-lettered name cards", text: "Each tied with a velvet bow, with a sealed secret mission tucked underneath." },
+    { name: "A menu on every plate", text: "Printed cream cards, one at each place." },
+    { name: "Brass and red tapers", text: "Candlesticks along the full length of the table, lit as daylight fades." },
+    { name: "Pine garland runner", text: "Fresh greenery, velvet bows and ribbons down the middle." },
+  ],
+  games: [
+    { name: "Christmas Fan-atic", text: "A fast, noisy team challenge with paper plates and candles. Quick rounds, big cheers." },
+    { name: "The gift-stealing game", text: "Open a wrapped gift, or steal one that is already open." },
+    { name: "Cutting the cake", text: "A Christmas tree cake, a toast with the punch and the group photo of the night." },
+  ],
+  missions: [
+    "Say the word “demure” five times before dessert. Don’t get caught.",
+    "Get three people to wish you Merry Christmas, without asking.",
+    "Find out everyone’s favourite Christmas song.",
+  ],
+  partners: [
+    { name: "In every photo", text: "Your logo on the welcome poster and the photo walls, the most-photographed spots of the night." },
+    { name: "In every glass", text: "The signature punch, served under your name." },
+    { name: "On stage, twice", text: "Thanked by name in the welcome speech and again at the close." },
+    { name: "In every hand", text: "Branded hampers with your products for the special guests and performing artists." },
+    { name: "On every table", text: "Your mark on menu cards, tree ornaments and the gift-game prizes." },
+    { name: "Content to keep", text: "All event photos and videos shared with you, plus posts that tag you." },
+  ],
 };

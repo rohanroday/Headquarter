@@ -1,54 +1,46 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
-import { themeScript } from "@/lib/theme";
+import { Hanken_Grotesk, Pinyon_Script } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
+const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"] });
+const pinyon = Pinyon_Script({ variable: "--font-pinyon", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Headquarter — Media House & Creative Agency in Gangtok, Sikkim",
-    template: "%s · Headquarter",
+    default: "Headquarter | Media house in Gangtok, Sikkim",
+    template: "%s | Headquarter",
   },
   description: site.description,
-  keywords: [
-    "marketing agency Sikkim",
-    "media house Gangtok",
-    "social media agency Northeast India",
-    "influencer marketing Northeast India",
-    "event coverage Sikkim",
-    "content production Gangtok",
-  ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: site.name,
-    title: "Headquarter — The ultimate marketing base camp",
-    description: "Content. Marketing. Events. A media house from Gangtok, Sikkim.",
+    title: `Headquarter: ${site.tagline}`,
+    description: site.description,
   },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f0e6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0d0b" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#161316", colorScheme: "dark" };
+
+// Entrance styles only apply when JavaScript runs. If the app hasn't started after 6 seconds, everything is shown.
+const motionScript = `(function(c){c.add("js");setTimeout(function(){c.contains("go")||c.remove("js")},6000)})(document.documentElement.classList)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${bricolage.variable} ${inter.variable} ${jetbrains.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${hanken.variable} ${pinyon.variable}`} suppressHydrationWarning>
       <head>
-        {/* Sets the theme before first paint (no flash) and enables scroll-reveal styles only when JS runs */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
-      <body className="grain min-h-full">{children}</body>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }
