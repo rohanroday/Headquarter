@@ -22,7 +22,7 @@ export const site = {
   tagline: "Built different. From here.",
   description:
     "Headquarter is a full-service media house from Gangtok, Sikkim: PR, social media, brand campaigns, creators and events for Sikkim and the Northeast.",
-  url: "https://headquarter.in", // TODO: replace with the real domain once bought
+  url: "https://headquarter-mu.vercel.app", // change this when a custom domain is connected
   email: "headquarterwork@gmail.com",
   phone: "+91 78649 52058",
   phoneRaw: "917864952058",
